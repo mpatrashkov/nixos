@@ -27,13 +27,17 @@
     };
 
     services = {
+      advin-vpn.enable = true;
       boot.enable = true;
       keychron.enable = true;
       networking.enable = true;
       smb.enable = false;
     };
 
-    programs.yeetmouse.enable = true;
+    programs = {
+      proton-vpn.enable = true;
+      yeetmouse.enable = true;
+    };
   };
 
   environment.pathsToLink = [ "/libexec" ];
@@ -62,6 +66,7 @@
     firefox
     gnome-tweaks
     vscode
+    ddcutil
 
     pulseaudio
     steam-run
@@ -109,6 +114,8 @@
     enable32Bit = true;
   };
   hardware.amdgpu.initrd.enable = true;
+  # OpenCL (ROCm) for Unity's GPU lightmapper
+  hardware.amdgpu.opencl.enable = true;
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "radeonsi";
     VA_DRIVER_NAME = "radeonsi";
@@ -120,11 +127,11 @@
   # Flatpack
   services.flatpak.enable = true;
 
+  # DDC/CI access for external monitor brightness control.
+  hardware.i2c.enable = true;
+
   # KVM
-  boot.kernelModules = [
-    "kvm-intel"
-    "i2c-dev"
-  ];
+  boot.kernelModules = [ "kvm-intel" ];
 
   # Bluetooth
   hardware.bluetooth.enable = true;

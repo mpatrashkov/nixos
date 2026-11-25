@@ -100,6 +100,8 @@
             "dash-to-dock@micxgx.gmail.com"
             "blur-my-shell@aunetx"
             "multi-monitor-panel@coolssor"
+            # Local trial candidate; installed separately after runtime approval.
+            "monitor-brightness-control@miro.local"
             "another-window-session-manager@gmail.com"
             # TODO: not sure about this one
             "user-theme@gnome-shell-extensions.gcampax.github.com"
