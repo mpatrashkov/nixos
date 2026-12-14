@@ -24,7 +24,7 @@ let
   pi-latest = pkgs.pi-coding-agent.overrideAttrs (old: rec {
     version = pi-version;
     src = inputs.pi-src;
-    npmDepsHash = "sha256-koVd02HEhEAOkcvIuUg4X1A6P6P0B+wJp4DJLwkH62w=";
+    npmDepsHash = "sha256-O2hN8C6Db/EQZAv2pvgjjsdFQFpcgbSy0CSlDWkkagw=";
     npmDeps = pkgs.fetchNpmDeps {
       name = "pi-coding-agent-${pi-version}-npm-deps";
       inherit src;
@@ -32,7 +32,7 @@ let
     };
     modelData = pkgs.fetchurl {
       url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${pi-version}.tgz";
-      hash = "sha256-4yD+e9K5J3grqaN9NW/lg38aqWpGQyYQ4bO5zLdI6lw=";
+      hash = "sha256-3JxL64Utm5fMmaU8mVDW99NT4wyyvFXehpAYCvZrC1w=";
     };
     preConfigure = ''
       mkdir -p packages/ai/src/providers/data
@@ -61,7 +61,8 @@ let
         cp -r "$src" "$nm/$pkg"
       done
 
-      find "$nm" -type l -lname '*/packages/*' -delete
+      # Development-only package and app workspaces are not installed.
+      find "$nm" -type l \( -lname '*/packages/*' -o -lname '*/apps/*' \) -delete
       find "$nm/.bin" -xtype l -delete
     '';
     # Pi requires wl-clipboard for copy functionality.

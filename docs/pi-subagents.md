@@ -1,6 +1,6 @@
 # Pi subagents
 
-The NixOS configuration pins **Pi 1.5.0** through `pi-src` in `flake.nix`.
+The NixOS configuration pins **Pi 1.9.0** through `pi-src` in `flake.nix`.
 The installation helper pins **[pi-subagents 0.85.0](https://github.com/nicobailon/pi-subagents)**.
 This extension requires Pi >=1.2.0. Do not install it into the old Pi 1.1.0 runtime.
 
@@ -9,7 +9,7 @@ This extension requires Pi >=1.2.0. Do not install it into the old Pi 1.1.0 runt
 After building and separately approving the Pi NixOS upgrade:
 
 ```sh
-pi --version # 1.5.0
+pi --version # 1.9.0
 ./scripts/pi-install-subagents
 pi list
 ```
@@ -27,7 +27,7 @@ sessions, caches, or dependencies. Rerun the helper on another machine to reprod
 the top-level package selection. Existing Stow-managed extensions remain separate.
 
 Start a **fresh Pi process** after the upgrade and installation. `/reload` can
-refresh extensions but cannot replace a running Pi 1.1.0 executable with 1.5.0.
+refresh extensions but cannot replace a running older Pi executable with 1.9.0.
 The existing Neovim `review_plan` tool must still be available.
 
 ## Check and use
