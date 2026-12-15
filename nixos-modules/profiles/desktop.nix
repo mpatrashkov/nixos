@@ -15,6 +15,7 @@
     };
 
     programs = {
+      chatgpt.enable = lib.mkDefault true;
       chromium.enable = lib.mkDefault true;
       discord.enable = lib.mkDefault true;
       distrobox.enable = lib.mkDefault true;

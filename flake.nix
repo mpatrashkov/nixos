@@ -30,6 +30,9 @@
       flake = false;
     };
 
+    # Remove once the main pin includes ChatGPT for Linux.
+    nixpkgs-chatgpt.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 
     nix-index-database.url = "github:nix-community/nix-index-database";

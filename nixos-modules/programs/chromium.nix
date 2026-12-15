@@ -13,6 +13,7 @@
       (google-chrome.override {
         commandLineArgs = [
           "--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,UseOzonePlatform"
+          "--hide-crash-restore-bubble"
           "--ozone-platform=wayland"
         ];
       })
