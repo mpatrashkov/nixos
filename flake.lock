@@ -125,6 +125,18 @@
         "type": "github"
       }
     },
+    "claude-code-manifest": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-rTGilMWhC+MkoBXq6LtK+h0idWeP5nRAJFBs7VVxDas=",
+        "type": "file",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/manifest.zst.json"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/manifest.zst.json"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -471,6 +483,7 @@
       "inputs": {
         "ags": "ags",
         "another-window-session-manager-src": "another-window-session-manager-src",
+        "claude-code-manifest": "claude-code-manifest",
         "hatter-icon-theme-src": "hatter-icon-theme-src",
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",

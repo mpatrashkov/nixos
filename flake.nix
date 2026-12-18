@@ -38,6 +38,12 @@
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs-small";
 
+    # Bump the release version, then run `nix flake lock`.
+    claude-code-manifest = {
+      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.355/manifest.zst.json";
+      flake = false;
+    };
+
     opencode-src = {
       url = "github:anomalyco/opencode/v1.18.34";
       flake = false;

@@ -1,6 +1,10 @@
 { pkgs, inputs, ... }:
 
 let
+  claude-code-latest = pkgs.claude-code.override {
+    manifest = pkgs.lib.importJSON inputs.claude-code-manifest;
+  };
+
   opencode-version =
     (builtins.fromJSON (builtins.readFile "${inputs.opencode-src}/packages/opencode/package.json"))
     .version;
@@ -74,7 +78,7 @@ let
 in
 {
   environment.systemPackages = [
-    pkgs.claude-code
+    claude-code-latest
     pkgs.gemini-cli
     pkgs.antigravity-cli
     opencode-latest
